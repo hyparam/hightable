@@ -1,10 +1,13 @@
+// Reused because toLocaleString with options creates a new formatter on every call.
+const numberFormat = new Intl.NumberFormat('en-US', { maximumFractionDigits: 7 })
+
 /**
  * Robust stringification of any value, including json and bigints.
  */
 export function stringify(value: unknown): string | undefined {
   if (typeof value === 'string') return value
   if (typeof value === 'number' || typeof value === 'bigint') {
-    return value.toLocaleString('en-US', { maximumFractionDigits: 7 })
+    return numberFormat.format(value)
   }
   if (typeof value === 'boolean') return value.toString()
   if (Array.isArray(value)) {
